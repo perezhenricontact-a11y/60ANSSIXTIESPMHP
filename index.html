@@ -2182,7 +2182,7 @@ async function chargerDirect(){
     (d.reponses || []).forEach(r=>{ if (+r[4] === 1 && r[6] && r[7]) PHOTOS_COUPLES[slug(r[0] + " " + String(r[1]).charAt(0))] = r[7]; });
     (d.photos || []).forEach(p=>{ PHOTOS_SEULES[slug(p[0] + " " + String(p[1]).charAt(0))] = p[2]; });   // photo arrivée sans réponse (par mail)
     buildGuests(REPONSES.concat(d.reponses || []));
-    DEFI_DIRECT = d.defi || [];
+    DEFI_DIRECT = (d.defi || []).map(x=>Object.assign({}, x, { cap: String(x.cap || "").replace(/ \.(?= |$)/g, "") }));   // nom complet sans initiale (deux Kevin M.)
     render(); renderExemples(); route(false);
     /* évolution : nouveautés depuis le dernier relevé, et les dernières arrivées */
     const reps = d.reponses || [], nbPh = reps.filter(r=>r[7]).length + (d.photos || []).length;
