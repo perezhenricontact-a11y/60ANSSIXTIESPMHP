@@ -1300,6 +1300,14 @@ const PHOTOS_COUPLES = {
 };
 /* Photos publiées de toutes les invitations, même sans réponse (photo reçue par mail et déposée dans Drive) — remplies en direct */
 const PHOTOS_SEULES = {};
+/* Deux invitations peuvent avoir le même prénom + initiale (Kevin M. seul et Kevin M. & Madame) : une photo arrivée sans réponse
+   ne va alors qu'à l'invitation pour une personne, jamais au couple homonyme (15/11/2026). */
+function photoSeule(id, duo){
+  let liste = []; try { liste = INV_PUB; } catch (x) {}
+  const memes = liste.filter(i=> slug(String(i[0]).trim() + " " + String(i[1]).trim().charAt(0)) === id);
+  if (memes.length > 1 && duo) return "";
+  return PHOTOS_SEULES[id] || "";
+}
 /* ===== Les hôtes en tête du trombinoscope (gauche, droite) ===== */
 const HOTES_TROMBI = [
   { noms: "Corinne, Hugo et Patrick", photo: "invites/hotes-patrick-corinne.jpg" },
@@ -1588,7 +1596,7 @@ function renderTrombi(){
     /* invitation pour deux dont le conjoint ne vient pas (« Oui, mais moi seul·e ») : la case redevient simple */
     const duo = i[2] !== "solo" && !(g && g.status === "oui" && !p);
     const nomPart = duo ? cap(propre(p ? p.first : (i[3] || "Madame"))) || "Madame" : "";
-    const ph = (g ? (duo ? (PHOTOS_COUPLES[id] || photoDe(g) || (p && photoDe(p)) || "") : photoDe(g)) : "") || PHOTOS_SEULES[id] || "";
+    const ph = (g ? (duo ? (PHOTOS_COUPLES[id] || photoDe(g) || (p && photoDe(p)) || "") : photoDe(g)) : "") || photoSeule(id, duo);
     return { id, first, ini, duo, nom: first + (ini ? " " + ini + "." : "") + (duo ? " & " + nomPart : ""),
              init: duo ? first[0] + "&" + (nomPart[0] || "M") : first[0] + ini, ph, statut: g ? g.status : "attente",
              grad: g ? g.grad : GRADS[(first.charCodeAt(0) + (ini.charCodeAt(0) || 0)) % GRADS.length] };
@@ -1659,7 +1667,7 @@ function render(){
     const nomPart = duo ? cap(propre(p ? p.first : (i[3] || "Madame")).split(" ")[0]) || "Madame" : "";
     const partVient = duo && !(g && g.status === "oui" && !p);
     const phCouple = duo && partVient ? (PHOTOS_COUPLES[id] || "") : "";
-    const ph1 = g ? photoDe(g) : (PHOTOS_SEULES[id] || "");
+    const ph1 = g ? photoDe(g) : photoSeule(id, duo);
     return { i, id, first, ini, duo, statut, nomPart, partVient, phCouple, ph1: ph1 || (!duo ? PHOTOS_SEULES[id] || "" : ""), ph2: p ? photoDe(p) : "",
       nom: first + (ini ? " " + ini + "." : ""), grad: g ? g.grad : GRADS[(first.charCodeAt(0) + (ini.charCodeAt(0) || 0)) % GRADS.length], repondu: !!g };
   }).filter(x=>x.first);
