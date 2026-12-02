@@ -1291,12 +1291,14 @@ const PORTRAITS = {
 const REPONSES = [
  ["Henri","P.","oui","Pétanque, Déjeuner, Soirée",1,"Djellaba prête"],      // + sa compagne
  ["Patrick","M.","oui","Pétanque, Déjeuner, Soirée",1,"Djellaba prête"],    // + sa compagne
- ["Franck","J.","oui","",1,"Djellaba prête","Véronique"]                     // photo de couple reçue le 01/11/2026
+ ["Franck","J.","oui","",1,"Djellaba prête","Véronique"],                    // photo de couple reçue le 01/11/2026
+ ["Geneviève","R.","oui","Visite, Déjeuner, Soirée",1,"Djellaba prête","Thierry"]   // réponse du 15/11/2026 (visite, pas de pétanque)
 ];
 
 /* ===== PHOTOS DE COUPLE (une photo pour deux) — clé = prénom-initiale de l'invité ===== */
 const PHOTOS_COUPLES = {
-  "franck-j": "invites/franck-j-veronique.jpg"
+  "franck-j": "invites/franck-j-veronique.jpg",
+  "genevieve-r": "invites/genevieve-r-thierry.jpg"   // photo de couple ajoutée le 15/11/2026
 };
 /* Photos publiées de toutes les invitations, même sans réponse (photo reçue par mail et déposée dans Drive) — remplies en direct */
 const PHOTOS_SEULES = {};
@@ -1393,7 +1395,7 @@ const INVITATIONS = [
  ["Kevin Maronne", "", "solo", "", 0],   // nom complet : deux « Kevin M. » (15/11/2026)
  ["Bernard", "K", "couple", "Nathalie", 0],
  ["Eliane", "P", "solo", "", 1],
- ["Geneviève", "R", "solo", "", 1],
+ ["Geneviève", "R", "couple", "Thierry", 1],
  ["Sébastien", "N", "couple", "Karona", 0],
  ["Romain", "A", "couple", "", 0],
  ["Taïeb", "A", "couple", "Jamila", 0],
