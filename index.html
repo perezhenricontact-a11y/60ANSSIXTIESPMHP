@@ -1429,7 +1429,7 @@ const PHOTOS_COUPLES = {
   "genevieve-r": "invites/genevieve-r-thierry.jpg"   // photo de couple ajoutée le 15/11/2026
 };
 /* Photos publiées de toutes les invitations, même sans réponse (photo reçue par mail et déposée dans Drive) — remplies en direct */
-const PHOTOS_SEULES = {};
+const PHOTOS_SEULES = {"herve-f": "invites/herve-f.jpg"};   // Hervé F. : photo postée le 05/12/2026
 /* Deux invitations peuvent avoir le même prénom + initiale (Kevin M. seul et Kevin M. & Madame) : une photo arrivée sans réponse
    ne va alors qu'à l'invitation pour une personne, jamais au couple homonyme (15/11/2026). */
 function photoSeule(id, duo){
@@ -1529,6 +1529,12 @@ const INVITATIONS = [
  ["Taïeb", "A", "couple", "Jamila", 0],
  ["Thibault", "S", "solo", "", 0]
 ];
+
+/* Invitations ajoutées après coup, pas encore dans la feuille Google : gardées même quand la liste est lue en direct */
+const AJOUTS_HORS_FEUILLE = [
+ ["Hervé", "F", "solo", "", 0]   // Hervé Fanjat — invité ajouté le 05/12/2026 (photo en tenue marocaine)
+];
+INVITATIONS.push(...AJOUTS_HORS_FEUILLE);
 
 /* ===== SURPRISES — se dévoilent automatiquement à leur date =====
    Une surprise ne s'affiche que si sa date est passée ET que son texte est rempli.
@@ -2298,6 +2304,7 @@ async function chargerDirect(){
       const femme = {}; INVITATIONS.forEach(i=> femme[slug(i[0] + " " + i[1])] = i[4]);
       const hotes = INVITATIONS.filter(i=> HOTES_IDS.includes(slug(i[0] + " " + i[1])));
       INVITATIONS.length = 0; hotes.concat(d.invitations.map(i=>[i[0], i[1], i[2], i[3], femme[slug(i[0] + " " + i[1])] || 0])).forEach(i=>INVITATIONS.push(i));
+      AJOUTS_HORS_FEUILLE.forEach(a=>{ if (!INVITATIONS.some(i=> slug(i[0] + " " + i[1]) === slug(a[0] + " " + a[1]))) INVITATIONS.push(a); });
       INV_PUB = INVITATIONS.filter(i=> !HOTES_IDS.includes(slug(i[0] + " " + i[1])));
       initListe();
     }
