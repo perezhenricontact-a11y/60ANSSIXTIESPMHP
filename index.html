@@ -756,6 +756,8 @@ footer .script{font-size:1.9rem;color:var(--fez);margin-bottom:6px;display:block
 @media(max-width:620px){.studio-ligne{grid-template-columns:1fr}.studio-qr{display:none}}
 
 .studio-ia{--studio-c:#126169;--studio-a:#BE3A24;--studio-bg:#FFFAF1}
+/* Oceanne B. : photo en pied, la vignette du trombinoscope zoome sur le visage */
+.t-case img[src*="oceanne-b"]{object-position:50% 0;scale:2.2;transform-origin:46% 0}
 </style>
 </head>
 <body>
@@ -1503,13 +1505,29 @@ const REPONSES = [
  ["Geneviève","R.","oui","Visite, Déjeuner, Soirée",1,"Djellaba prête","Thierry"]   // réponse du 15/11/2026 (visite, pas de pétanque)
 ];
 
+/* ===== CHANGEMENTS D'AVIS signalés à Henri après une réponse au formulaire =====
+   Même format que les réponses en direct (la date est en dernière position). Le changement remplace la réponse plus ancienne
+   du formulaire ; si la personne répond de nouveau après cette date, c'est sa nouvelle réponse qui compte. */
+const CHANGEMENTS = [
+ ["Oceanne","B.","oui","",0,"","","invites/oceanne-b.jpg","","2026-12-19T06:00:00.000Z"]   // avait répondu non le 17/11/2026, vient finalement
+];
+function avecChangements(reps){
+  const cle = r => slug(r[0] + " " + String(r[1] || "").charAt(0)), liste = (reps || []).slice();
+  CHANGEMENTS.forEach(c=>{
+    if (liste.some(r=> cle(r) === cle(c) && String(r[9] || "") > c[9])) return;
+    for (let i = liste.length - 1; i >= 0; i--) if (cle(liste[i]) === cle(c)) liste.splice(i, 1);
+    liste.push(c.slice());
+  });
+  return liste;
+}
+
 /* ===== PHOTOS DE COUPLE (une photo pour deux) — clé = prénom-initiale de l'invité ===== */
 const PHOTOS_COUPLES = {
   "franck-j": "invites/franck-j-veronique.jpg",
   "genevieve-r": "invites/genevieve-r-thierry.jpg"   // photo de couple ajoutée le 15/11/2026
 };
 /* Photos publiées de toutes les invitations, même sans réponse (photo reçue par mail et déposée dans Drive) — remplies en direct */
-const PHOTOS_SEULES = {"herve-f": "invites/herve-f.jpg"};   // Hervé F. : photo postée le 05/12/2026
+const PHOTOS_SEULES = {"herve-f": "invites/herve-f.jpg", "oceanne-b": "invites/oceanne-b.jpg"};   // Hervé F. : photo postée le 05/12/2026
 /* Deux invitations peuvent avoir le même prénom + initiale (Kevin M. seul et Kevin M. & Madame) : une photo arrivée sans réponse
    ne va alors qu'à l'invitation pour une personne, jamais au couple homonyme (15/11/2026). */
 function photoSeule(id, duo){
@@ -1700,7 +1718,7 @@ function buildGuests(rows){
     .sort((a,b)=> (b.hote?1:0)-(a.hote?1:0) || a.first.localeCompare(b.first,"fr"))
     .map((g,i)=>({ ...g, grad: GRADS[(i*3) % GRADS.length] }));
 }
-buildGuests(REPONSES);
+buildGuests(avecChangements(REPONSES));
 
 /* ===== Horaires ===== */
 ["t1","t2","t3"].forEach((id,i)=>{ const el = document.getElementById(id); if (el && CONFIG.horaires[i]) el.textContent = CONFIG.horaires[i]; });
@@ -2380,6 +2398,7 @@ async function chargerDirect(){
   try {
     const d = await apiGet({ action: "public", t: Date.now() });
     if (!d.ok) return;
+    d.reponses = avecChangements(d.reponses);
     if (Array.isArray(d.invitations) && d.invitations.length){
       const femme = {}; INVITATIONS.forEach(i=> femme[slug(i[0] + " " + i[1])] = i[4]);
       const hotes = INVITATIONS.filter(i=> HOTES_IDS.includes(slug(i[0] + " " + i[1])));
