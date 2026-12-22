@@ -1501,15 +1501,16 @@ const PORTRAITS = {
 const REPONSES = [
  ["Henri","P.","oui","Pétanque, Déjeuner, Soirée",1,"Djellaba prête"],      // + sa compagne
  ["Patrick","M.","oui","Pétanque, Déjeuner, Soirée",1,"Djellaba prête"],    // + sa compagne
- ["Franck","J.","oui","",1,"Djellaba prête","Véronique"],                    // photo de couple reçue le 01/11/2026
- ["Geneviève","R.","oui","Visite, Déjeuner, Soirée",1,"Djellaba prête","Thierry"]   // réponse du 15/11/2026 (visite, pas de pétanque)
+ ["Franck","J.","oui","",1,"Djellaba prête","Véronique"]                     // photo de couple reçue le 01/11/2026
 ];
 
 /* ===== CHANGEMENTS D'AVIS signalés à Henri après une réponse au formulaire =====
    Même format que les réponses en direct (la date est en dernière position). Le changement remplace la réponse plus ancienne
    du formulaire ; si la personne répond de nouveau après cette date, c'est sa nouvelle réponse qui compte. */
 const CHANGEMENTS = [
- ["Océanne","B.","oui","",0,"","","invites/oceanne-b.jpg","","2026-12-19T06:00:00.000Z"]   // avait répondu non le 17/11/2026, vient finalement
+ ["Océanne","B.","oui","",0,"","","invites/oceanne-b.jpg","","2026-12-19T06:00:00.000Z"],   // avait répondu non le 17/11/2026, vient finalement
+ ["Geneviève","R.","non","",0,"","","","","2026-12-22T06:20:00.000Z"],   // avec Thierry : avaient dit oui le 15/11/2026, ne viennent plus (signalé par Henri le 22/12/2026)
+ ["Romain","A.","non","",0,"","","","","2026-12-22T06:20:00.000Z"]   // avec Meriem : ne viennent pas aux 60 ans (signalé par Henri le 22/12/2026) ; toujours invités aux 20 ans
 ];
 function avecChangements(reps){
   const cle = r => slug(r[0] + " " + String(r[1] || "").charAt(0)), liste = (reps || []).slice();
@@ -1523,8 +1524,7 @@ function avecChangements(reps){
 
 /* ===== PHOTOS DE COUPLE (une photo pour deux) — clé = prénom-initiale de l'invité ===== */
 const PHOTOS_COUPLES = {
-  "franck-j": "invites/franck-j-veronique.jpg",
-  "genevieve-r": "invites/genevieve-r-thierry.jpg"   // photo de couple ajoutée le 15/11/2026
+  "franck-j": "invites/franck-j-veronique.jpg"
 };
 /* Photos publiées de toutes les invitations, même sans réponse (photo reçue par mail et déposée dans Drive) — remplies en direct */
 const PHOTOS_SEULES = {"herve-f": "invites/herve-f.jpg", "oceanne-b": "invites/oceanne-b.jpg"};   // Hervé F. : photo postée le 05/12/2026
@@ -1623,7 +1623,7 @@ const INVITATIONS = [
  ["Eliane", "P", "solo", "", 1],
  ["Geneviève", "R", "couple", "Thierry", 1],
  ["Sébastien", "N", "couple", "Karona", 0],
- ["Romain", "A", "couple", "", 0],
+ ["Romain", "A", "couple", "Meriem", 0],
  ["Taïeb", "A", "couple", "Jamila", 0],
  ["Thibault", "S", "solo", "", 0]
 ];
