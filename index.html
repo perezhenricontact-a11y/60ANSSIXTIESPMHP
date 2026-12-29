@@ -97,6 +97,7 @@ html,body{overflow-x:clip}   /* aucun défilement horizontal sur téléphone (ca
 .confirmes{align-self:flex-start;display:inline-flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding:8px 18px 8px 10px;border-radius:999px;background:var(--zellige);color:#FFF3DF;font-weight:700;border:2px solid var(--or)}
 .confirmes b{font-family:var(--f-titre);font-weight:900;font-size:1.6rem;line-height:1;color:var(--or-clair);background:var(--zellige-fonce);border-radius:999px;padding:4px 12px}
 .confirmes a{color:var(--or-clair);font-weight:800}
+.confirmes .conf-sous{font-weight:400;font-size:.85em;opacity:.85}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .chip{padding:8px 15px;border-radius:999px;background:rgba(255,250,241,.85);border:1px solid var(--or);font-weight:700;font-size:.95rem}
 .chip b{color:var(--fez)}
@@ -723,7 +724,7 @@ footer .script{font-size:1.9rem;color:var(--fez);margin-bottom:6px;display:block
 .surprise-carte.ouverte{animation:entre .6s both;border-color:var(--or)}
 
 /* ===== Musique de fond ===== */
-.musique{position:fixed;left:16px;bottom:16px;z-index:60;display:inline-flex;align-items:center;gap:8px;
+.musique{position:fixed;right:16px;bottom:16px;z-index:60;display:inline-flex;align-items:center;gap:8px;
   padding:10px 16px 10px 12px;border-radius:999px;border:2px solid var(--or);background:var(--zellige);color:var(--creme);
   font:800 .95rem var(--f-corps);cursor:pointer;box-shadow:0 6px 18px rgba(12,67,73,.35)}
 .musique:hover{background:var(--zellige-fonce)}
@@ -801,7 +802,7 @@ footer .script{font-size:1.9rem;color:var(--fez);margin-bottom:6px;display:block
         <div class="date-big" aria-label="15 mai 2027">15.05.2027</div>
         <h1>De Casablanca <em>au cochonnet !</em></h1>
         <p class="devise">60 ans chacun… et toujours le goût du challenge !</p>
-        <p class="confirmes"><b id="nb-confirmes">4</b> participants déjà confirmés · <a href="#invites">voir qui vient</a></p>
+        <p class="confirmes"><b id="nb-confirmes">4</b> personnes déjà confirmées <span class="conf-sous">(couples comptés à deux, hôtes compris)</span> · sur <b id="nb-invites">—</b> personnes invitées · <a href="#invites">voir qui vient</a></p>
         <div class="pastilles-accueil" id="pastilles-accueil" aria-label="Ils ont confirmé"></div>
         <p class="news" id="news" aria-live="polite" hidden><span class="news-tag">Dernières confirmations</span> <span id="news-txt"></span></p>
         <div class="chips">
@@ -1816,6 +1817,7 @@ function renderStats(){
   const invit = (typeof INV_PUB !== "undefined" ? INV_PUB : []), persInv = invit.reduce((a,i)=> a + (i[2] === "solo" ? 1 : 2), 0);
   const stats = [[invit.length,"Invitations"],[persInv,"Personnes invitées"],[rep.length,"Réponses"],[oui.length,"Présents confirmés"],[plus,"Accompagnants"],[oui.length+plus,"Personnes attendues"]];
   document.getElementById("nb-confirmes").textContent = nb;
+  const tot = document.getElementById("nb-invites"); if (tot) tot.textContent = persInv + tous.filter(g=>g.hote).reduce((a,g)=>a+1+g.plus,0);   // invités + hôtes (couples comptés à deux)
   document.getElementById("stats").innerHTML = stats.map(([n,l])=>`<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
 }
 function renderHeros(){
