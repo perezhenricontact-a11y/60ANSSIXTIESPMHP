@@ -1518,7 +1518,9 @@ const CHANGEMENTS = [
  ["Taïeb","A.","oui","",1,"","Jamila","","","2026-12-22T06:45:00.000Z"],   // avec Jamila : viennent tous les deux (inscrits par Henri le 22/12/2026), photo du couple reçue le 23/12/2026
  ["Romain","A.","non","",0,"","","","","2026-12-22T06:20:00.000Z"],   // avec Meriem : ne viennent pas aux 60 ans (signalé par Henri le 22/12/2026) ; toujours invités aux 20 ans
  ["Frédéric","N.","oui","",1,"","Montaine","","","2026-12-25T19:24:00.000Z"],   // avec Montaine : viennent tous les deux (réponse par message le 25/12/2026, inscrits par Henri le 26/12/2026), photo du couple reçue le 26/12/2026
- ["Frédéric","M.","non","",0,"","","","","2026-12-26T15:00:00.000Z"]   // ne vient pas (signalé par Henri le 26/12/2026)
+ ["Frédéric","M.","non","",0,"","","","","2026-12-26T15:00:00.000Z"],   // ne vient pas (signalé par Henri le 26/12/2026)
+ ["André","P.","oui","",1,"","Isabelle","","","2026-12-30T00:40:00.000Z"],   // Dédé, avec Isabelle : viennent tous les deux (signalé par Henri le 30/12/2026), photo du couple reçue le même jour
+ ["Jordan","C.","oui","",0,"","","","","2026-12-30T00:40:00.000Z"]   // vient (signalé par Henri le 30/12/2026)
 ];
 function avecChangements(reps){
   const cle = r => slug(r[0] + " " + String(r[1] || "").charAt(0)), liste = (reps || []).slice();
@@ -1534,7 +1536,8 @@ function avecChangements(reps){
 const PHOTOS_COUPLES = {
   "franck-j": "invites/franck-j-veronique.jpg",
   "taieb-a": "invites/taieb-a-jamila.jpg",   // Taïeb & Jamila : photo envoyée par Henri le 23/12/2026
-  "frederic-n": "invites/frederic-n-montaine.jpg"   // Frédéric N. & Montaine : photo envoyée par Henri le 26/12/2026
+  "frederic-n": "invites/frederic-n-montaine.jpg",   // Frédéric N. & Montaine : photo envoyée par Henri le 26/12/2026
+  "andre-p": "invites/andre-p-isabelle.jpg"   // André (Dédé) & Isabelle : photo envoyée par Henri le 30/12/2026
 };
 /* Photos publiées de toutes les invitations, même sans réponse (photo reçue par mail et déposée dans Drive) — remplies en direct */
 const PHOTOS_SEULES = {"herve-f": "invites/herve-f.jpg", "oceanne-b": "invites/oceanne-b.jpg", "nicolas-e": "invites/nicolas-e.jpg"};   // Nicolas (fils d'Henri) : photo envoyée le 23/12/2026   // Hervé F. : photo postée le 05/12/2026
