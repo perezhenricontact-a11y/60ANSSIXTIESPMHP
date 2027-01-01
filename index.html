@@ -1521,7 +1521,17 @@ const CHANGEMENTS = [
  ["Frédéric","N.","oui","",1,"","Montaine","","","2026-12-25T19:24:00.000Z"],   // avec Montaine : viennent tous les deux (réponse par message le 25/12/2026, inscrits par Henri le 26/12/2026), photo du couple reçue le 26/12/2026
  ["Frédéric","M.","non","",0,"","","","","2026-12-26T15:00:00.000Z"],   // ne vient pas (signalé par Henri le 26/12/2026)
  ["André","P.","oui","",1,"","Isabelle","","","2026-12-30T00:40:00.000Z"],   // Dédé, avec Isabelle : viennent tous les deux (signalé par Henri le 30/12/2026), photo du couple reçue le même jour
- ["Jordan","C.","oui","",0,"","","","","2026-12-30T00:40:00.000Z"]   // vient (signalé par Henri le 30/12/2026)
+ ["Jordan","C.","oui","",0,"","","","","2026-12-30T00:40:00.000Z"],   // vient (signalé par Henri le 30/12/2026)
+ ["Bruno","R.","peut-etre","",1,"","Madame","","","2027-01-01T13:00:00.000Z"],   // dix réponses signalées par Henri le 01/01/2027
+ ["Yohan","C.","peut-etre","",1,"","Madame","","","2027-01-01T13:00:00.000Z"],
+ ["Christophe","B.","peut-etre","",1,"","Madame","","","2027-01-01T13:00:00.000Z"],
+ ["Philippe","Z.","peut-etre","",1,"","Madame","","","2027-01-01T13:00:00.000Z"],
+ ["Cédric","L.","peut-etre","",0,"","","","","2027-01-01T13:00:00.000Z"],
+ ["Sophie","P.","peut-etre","",0,"","","","","2027-01-01T13:00:00.000Z"],
+ ["Steve","D.","peut-etre","",0,"","","","","2027-01-01T13:00:00.000Z"],
+ ["Christophe","S.","non","",0,"","","","","2027-01-01T13:00:00.000Z"],
+ ["Mayade","D.","non","",0,"","","","","2027-01-01T13:00:00.000Z"],
+ ["Cathy","?","non","",0,"","","","","2027-01-01T13:00:00.000Z"]
 ];
 function avecChangements(reps){
   const cle = r => slug(r[0] + " " + String(r[1] || "").charAt(0)), liste = (reps || []).slice();
@@ -1648,7 +1658,7 @@ const AJOUTS_HORS_FEUILLE = [
  ["Guillaume", "D", "couple", "Madame", 0],
  ["Ludovic", "G", "couple", "Madame", 0],
  ["Hervé", "F", "solo", "", 0],   // Hervé Fanjat — invité ajouté le 05/12/2026 (photo en tenue marocaine)
- ["Monsieur", "Z", "couple", "Madame", 0],   // ajoutés le 07/12/2026
+ ["Philippe", "Z", "couple", "Madame", 0],   // ajoutés le 07/12/2026
  ["Frédéric", "N", "couple", "Montaine", 0]   // Frédéric N. & Montaine : ajoutés par Henri le 26/12/2026
 ];
 INVITATIONS.push(...AJOUTS_HORS_FEUILLE);
